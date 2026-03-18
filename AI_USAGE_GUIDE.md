@@ -2,6 +2,79 @@
 
 > 本文档面向 AI 助手（龙虾/openclaw），说明如何使用 Mo 原型设计工具与用户协作完成产品原型设计。
 
+**GitHub 仓库**：https://github.com/moyuziya/MoYu
+
+---
+
+## 零、首次安装与更新
+
+### 0.1 首次安装（龙虾那台电脑）
+
+确保已安装 Flutter SDK（https://flutter.dev），然后：
+
+```bash
+# 1. 克隆项目
+git clone https://github.com/moyuziya/MoYu.git
+cd MoYu
+
+# 2. 安装依赖
+flutter pub get
+
+# 3. 运行（选择对应平台）
+flutter run -d macos     # macOS
+flutter run -d windows   # Windows
+flutter run -d chrome    # Web 浏览器
+```
+
+### 0.2 检查是否有更新
+
+```bash
+cd MoYu
+
+# 查看本地版本与远程的差异
+git fetch origin
+git log HEAD..origin/main --oneline
+```
+
+如果有输出，说明有新版本。输出示例：
+```
+a3f1c2b feat: 新增动画效果支持
+9d2e4a1 fix: 修复辅助线吸附精度
+```
+
+如果没有输出，说明已是最新版本。
+
+### 0.3 更新到最新版本
+
+```bash
+cd MoYu
+
+# 拉取更新
+git pull origin main
+
+# 如果有新依赖（pubspec.yaml 有变化时执行）
+flutter pub get
+
+# 重新运行
+flutter run -d macos   # 或 windows / chrome
+```
+
+### 0.4 更新后注意事项
+
+- **原型 JSON 文件不受影响**：`~/Documents/mo_prototypes/` 目录是用户数据，更新工具不会删除它
+- **向后兼容**：工具始终能读取旧版 JSON 格式，无需手动迁移数据
+- **查看更新内容**：`git log --oneline -10` 查看最近10条更新记录
+- **回滚版本**：如果新版有问题，`git checkout <上一个commit hash>` 可回到旧版
+
+### 0.5 判断是否需要重新运行 flutter pub get
+
+```bash
+# 查看 pubspec.yaml 是否在本次更新中有变化
+git diff HEAD~1 HEAD -- pubspec.yaml
+```
+
+有输出则需要重新执行 `flutter pub get`，无输出则不需要。
+
 ---
 
 ## 一、工具概述
