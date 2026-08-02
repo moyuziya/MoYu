@@ -33,7 +33,8 @@ class BadgeComponent extends ComponentModel {
   factory BadgeComponent.fromJson(Map<String, dynamic> json) {
     final c = BadgeComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -48,6 +49,8 @@ class BadgeComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        text: text, backgroundColor: backgroundColor, textColor: textColor,
+        text: text,
+        backgroundColor: backgroundColor,
+        textColor: textColor,
       );
 }

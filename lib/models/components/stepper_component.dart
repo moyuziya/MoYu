@@ -34,7 +34,8 @@ class StepperComponent extends ComponentModel {
   factory StepperComponent.fromJson(Map<String, dynamic> json) {
     final c = StepperComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -49,6 +50,8 @@ class StepperComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        steps: List.from(steps), currentStep: currentStep, activeColor: activeColor,
+        steps: List.from(steps),
+        currentStep: currentStep,
+        activeColor: activeColor,
       );
 }

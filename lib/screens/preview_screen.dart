@@ -37,7 +37,8 @@ class PreviewScreen extends StatelessWidget {
                           child: GestureDetector(
                             onTap: c.interactions.isEmpty
                                 ? null
-                                : () => _handleTap(context, c.interactions, proto),
+                                : () =>
+                                    _handleTap(context, c.interactions, proto),
                             child: ComponentRenderer(component: c),
                           ),
                         ))
@@ -57,10 +58,12 @@ class PreviewScreen extends StatelessWidget {
     );
   }
 
-  void _handleTap(BuildContext context, List<InteractionModel> interactions, PrototypeProvider proto) {
+  void _handleTap(BuildContext context, List<InteractionModel> interactions,
+      PrototypeProvider proto) {
     for (final interaction in interactions) {
       if (interaction.trigger == 'tap') {
-        if (interaction.action == 'navigate' && interaction.targetPageId != null) {
+        if (interaction.action == 'navigate' &&
+            interaction.targetPageId != null) {
           proto.navigatePreview(interaction.targetPageId!);
         }
         break;
@@ -95,8 +98,10 @@ class _PreviewBar extends StatelessWidget {
           const Spacer(),
           TextButton.icon(
             onPressed: proto.exitPreview,
-            icon: const Icon(Icons.edit_outlined, color: Colors.white70, size: 16),
-            label: const Text('退出预览', style: TextStyle(color: Colors.white70, fontSize: 12)),
+            icon: const Icon(Icons.edit_outlined,
+                color: Colors.white70, size: 16),
+            label: const Text('退出预览',
+                style: TextStyle(color: Colors.white70, fontSize: 12)),
           ),
         ],
       ),
@@ -115,5 +120,6 @@ class _PreviewBar extends StatelessWidget {
 }
 
 extension _SortedComponents on List {
-  List sorted() => [...this]..sort((a, b) => (a.zIndex as int).compareTo(b.zIndex as int));
+  List sorted() =>
+      [...this]..sort((a, b) => (a.zIndex as int).compareTo(b.zIndex as int));
 }

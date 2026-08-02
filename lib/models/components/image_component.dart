@@ -33,7 +33,8 @@ class ImageComponent extends ComponentModel {
   factory ImageComponent.fromJson(Map<String, dynamic> json) {
     final c = ImageComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );

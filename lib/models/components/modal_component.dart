@@ -41,7 +41,8 @@ class ModalComponent extends ComponentModel {
   factory ModalComponent.fromJson(Map<String, dynamic> json) {
     final c = ModalComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -56,7 +57,10 @@ class ModalComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        title: title, content: content, showCancel: showCancel,
-        confirmText: confirmText, backgroundColor: backgroundColor,
+        title: title,
+        content: content,
+        showCancel: showCancel,
+        confirmText: confirmText,
+        backgroundColor: backgroundColor,
       );
 }

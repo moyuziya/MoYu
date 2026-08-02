@@ -3,8 +3,8 @@ import 'package:flutter/widgets.dart';
 /// 管理选中状态：单选 / 多选 / 框选
 class SelectionProvider extends ChangeNotifier {
   final Set<String> _selectedIds = {};
-  Rect? _selectionRect;      // 框选矩形（拖拽中）
-  Offset? _selectionStart;   // 框选起点（画布坐标）
+  Rect? _selectionRect; // 框选矩形（拖拽中）
+  Offset? _selectionStart; // 框选起点（画布坐标）
 
   Set<String> get selectedIds => Set.unmodifiable(_selectedIds);
   Rect? get selectionRect => _selectionRect;

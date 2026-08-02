@@ -1,0 +1,139 @@
+{
+  "id": "example_two_page_flow",
+  "name": "Two-page sign-in flow",
+  "version": "2.0.0",
+  "description": "A small example for the shared human-AI JSON workflow.",
+  "updatedAt": "2026-08-02T00:00:00.000Z",
+  "startPageId": "page_sign_in",
+  "pages": [
+    {
+      "id": "page_sign_in",
+      "name": "Sign in",
+      "description": "Collect an email address and continue.",
+      "order": 0,
+      "canvas": {
+        "width": 375,
+        "height": 812,
+        "backgroundColor": "#FFFFFF",
+        "snapToGrid": true,
+        "gridSize": 8
+      },
+      "components": [
+        {
+          "id": "heading_welcome",
+          "type": "heading",
+          "semanticLabel": "Sign-in page heading",
+          "componentGroup": "sign_in_form",
+          "position": {"x": 24, "y": 120},
+          "size": {"width": 327, "height": 48},
+          "zIndex": 1,
+          "properties": {
+            "text": "Welcome",
+            "level": 1,
+            "color": "#17202A",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "id": "input_email",
+          "type": "input",
+          "semanticLabel": "Email address",
+          "componentGroup": "sign_in_form",
+          "position": {"x": 24, "y": 208},
+          "size": {"width": 327, "height": 48},
+          "zIndex": 2,
+          "properties": {
+            "placeholder": "you@example.com",
+            "borderColor": "#CBD5E1",
+            "borderWidth": 1,
+            "borderRadius": 8,
+            "fontSize": 16
+          }
+        },
+        {
+          "id": "button_continue",
+          "type": "button",
+          "semanticLabel": "Continue to confirmation",
+          "componentGroup": "sign_in_form",
+          "position": {"x": 24, "y": 280},
+          "size": {"width": 327, "height": 48},
+          "zIndex": 3,
+          "properties": {
+            "text": "Continue",
+            "backgroundColor": "#2563EB",
+            "textColor": "#FFFFFF",
+            "borderRadius": 8,
+            "fontSize": 16
+          },
+          "interactions": [
+            {
+              "trigger": "tap",
+              "action": "navigate",
+              "targetPageId": "page_confirmation",
+              "transition": "push",
+              "duration": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_confirmation",
+      "name": "Confirmation",
+      "description": "Confirm that the flow completed.",
+      "order": 1,
+      "canvas": {
+        "width": 375,
+        "height": 812,
+        "backgroundColor": "#F8FAFC",
+        "snapToGrid": true,
+        "gridSize": 8
+      },
+      "components": [
+        {
+          "id": "confirmation_alert",
+          "type": "alert",
+          "semanticLabel": "Success confirmation",
+          "componentGroup": "confirmation",
+          "position": {"x": 24, "y": 160},
+          "size": {"width": 327, "height": 72},
+          "zIndex": 1,
+          "properties": {
+            "message": "The linked-page interaction is working.",
+            "alertType": "success",
+            "backgroundColor": "#DCFCE7",
+            "textColor": "#166534"
+          }
+        }
+      ]
+    }
+  ],
+  "aiContext": {
+    "projectGoal": "Demonstrate a small, editable sign-in flow.",
+    "designSystem": {
+      "primaryColor": "#2563EB",
+      "secondaryColor": "#0F766E",
+      "backgroundColor": "#FFFFFF",
+      "textColor": "#17202A",
+      "borderRadius": 8,
+      "spacing": 8,
+      "fontFamily": "System"
+    },
+    "pageRelations": [
+      {
+        "from": "page_sign_in",
+        "to": "page_confirmation",
+        "condition": "Continue is selected"
+      }
+    ],
+    "componentConventions": {
+      "primaryButton": {
+        "type": "button",
+        "backgroundColor": "#2563EB",
+        "textColor": "#FFFFFF",
+        "borderRadius": 8
+      }
+    },
+    "notes": "Keep the example intentionally small and readable."
+  }
+}

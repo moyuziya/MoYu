@@ -135,11 +135,12 @@ class PrototypeProvider extends ChangeNotifier {
     final loaded = await StorageService.load();
     if (loaded != null) {
       _prototype = loaded;
-      _currentPageId = loaded.startPageId;
-      final page = currentPage;
-      if (page != null) canvasProvider.setPage(page);
-      notifyListeners();
     }
+
+    _currentPageId = _prototype.startPageId;
+    final page = currentPage;
+    if (page != null) canvasProvider.setPage(page);
+    notifyListeners();
   }
 
   void newPrototype(CanvasProvider canvasProvider) {

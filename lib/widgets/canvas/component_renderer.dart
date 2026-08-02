@@ -58,7 +58,8 @@ class ComponentRenderer extends StatelessWidget {
       case 'slider':
         child = _buildPlaceholder(Icons.linear_scale, '滑块');
       case 'select':
-        child = _buildPlaceholder(Icons.arrow_drop_down_circle_outlined, '下拉选择');
+        child =
+            _buildPlaceholder(Icons.arrow_drop_down_circle_outlined, '下拉选择');
       case 'navbar':
         child = _buildPlaceholder(Icons.web_asset, '导航栏');
       case 'tabbar':
@@ -137,7 +138,8 @@ class ComponentRenderer extends StatelessWidget {
         c.text,
         style: TextStyle(
           fontSize: c.fontSize,
-          fontWeight: c.fontWeight == 'bold' ? FontWeight.bold : FontWeight.normal,
+          fontWeight:
+              c.fontWeight == 'bold' ? FontWeight.bold : FontWeight.normal,
           color: ColorUtils.fromHex(c.color),
         ),
       ),
@@ -168,13 +170,15 @@ class ComponentRenderer extends StatelessWidget {
   Widget _buildInput(InputComponent c) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: ColorUtils.fromHex(c.borderColor), width: c.borderWidth),
+        border: Border.all(
+            color: ColorUtils.fromHex(c.borderColor), width: c.borderWidth),
         borderRadius: BorderRadius.circular(c.borderRadius),
         color: Colors.white,
       ),
       padding: const EdgeInsets.symmetric(horizontal: 10),
       alignment: Alignment.centerLeft,
-      child: Text(c.placeholder, style: TextStyle(fontSize: c.fontSize, color: Colors.grey[400])),
+      child: Text(c.placeholder,
+          style: TextStyle(fontSize: c.fontSize, color: Colors.grey[400])),
     );
   }
 
@@ -182,7 +186,8 @@ class ComponentRenderer extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: ColorUtils.fromHex(c.backgroundColor),
-        border: Border.all(color: ColorUtils.fromHex(c.borderColor), width: c.borderWidth),
+        border: Border.all(
+            color: ColorUtils.fromHex(c.borderColor), width: c.borderWidth),
         borderRadius: BorderRadius.circular(c.borderRadius),
       ),
     );
@@ -195,7 +200,8 @@ class ComponentRenderer extends StatelessWidget {
         borderRadius: BorderRadius.circular(c.borderRadius),
       ),
       child: Center(
-        child: Icon(Icons.image_outlined, size: component.size.width * 0.4, color: Colors.grey[500]),
+        child: Icon(Icons.image_outlined,
+            size: component.size.width * 0.4, color: Colors.grey[500]),
       ),
     );
   }
@@ -221,14 +227,18 @@ class ComponentRenderer extends StatelessWidget {
       alignment: Alignment.topLeft,
       child: Text(
         c.text,
-        style: TextStyle(fontSize: c.fontSize, color: ColorUtils.fromHex(c.color), height: 1.6),
+        style: TextStyle(
+            fontSize: c.fontSize,
+            color: ColorUtils.fromHex(c.color),
+            height: 1.6),
       ),
     );
   }
 
   Widget _buildIcon(IconComponent c) {
     return Center(
-      child: Icon(Icons.star_outline, size: component.size.width * 0.6, color: ColorUtils.fromHex(c.color)),
+      child: Icon(Icons.star_outline,
+          size: component.size.width * 0.6, color: ColorUtils.fromHex(c.color)),
     );
   }
 
@@ -241,7 +251,8 @@ class ComponentRenderer extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: ColorUtils.fromHex(c.fillColor),
-        border: Border.all(color: ColorUtils.fromHex(c.strokeColor), width: c.strokeWidth),
+        border: Border.all(
+            color: ColorUtils.fromHex(c.strokeColor), width: c.strokeWidth),
         borderRadius: isCircle
             ? BorderRadius.circular(component.size.width / 2)
             : BorderRadius.circular(c.borderRadius),
@@ -262,7 +273,8 @@ class ComponentRenderer extends StatelessWidget {
           children: [
             Icon(icon, size: 18, color: const Color(0xFF999999)),
             const SizedBox(height: 2),
-            Text(label, style: const TextStyle(fontSize: 10, color: Color(0xFF999999))),
+            Text(label,
+                style: const TextStyle(fontSize: 10, color: Color(0xFF999999))),
           ],
         ),
       ),
@@ -271,9 +283,12 @@ class ComponentRenderer extends StatelessWidget {
 
   Alignment _parseAlignment(String alignment) {
     switch (alignment) {
-      case 'center': return Alignment.center;
-      case 'right': return Alignment.centerRight;
-      default: return Alignment.centerLeft;
+      case 'center':
+        return Alignment.center;
+      case 'right':
+        return Alignment.centerRight;
+      default:
+        return Alignment.centerLeft;
     }
   }
 }

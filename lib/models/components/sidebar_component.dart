@@ -34,7 +34,8 @@ class SidebarComponent extends ComponentModel {
   factory SidebarComponent.fromJson(Map<String, dynamic> json) {
     final c = SidebarComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -49,7 +50,8 @@ class SidebarComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        items: List.from(items), backgroundColor: backgroundColor,
+        items: List.from(items),
+        backgroundColor: backgroundColor,
         activeColor: activeColor,
       );
 }

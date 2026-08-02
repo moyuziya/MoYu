@@ -17,7 +17,11 @@ class ToolbarWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         children: [
-          const Text('Mo 原型设计', style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
+          const Text('Mo 原型设计',
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600)),
           const SizedBox(width: 16),
           _divider(),
           _btn(Icons.add, '新建', () => _confirmNew(context, proto, canvas)),
@@ -26,7 +30,8 @@ class ToolbarWidget extends StatelessWidget {
             await proto.save();
             if (context.mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('已保存'), duration: Duration(seconds: 2)),
+                const SnackBar(
+                    content: Text('已保存'), duration: Duration(seconds: 2)),
               );
             }
           }),
@@ -39,7 +44,8 @@ class ToolbarWidget extends StatelessWidget {
             onPressed: () => canvas.setScale(canvas.scale - 0.1),
             tooltip: '缩小',
           ),
-          Text('${(canvas.scale * 100).round()}%', style: const TextStyle(color: Colors.white70, fontSize: 12)),
+          Text('${(canvas.scale * 100).round()}%',
+              style: const TextStyle(color: Colors.white70, fontSize: 12)),
           IconButton(
             icon: const Icon(Icons.add, color: Colors.white70, size: 18),
             onPressed: () => canvas.setScale(canvas.scale + 0.1),
@@ -53,9 +59,13 @@ class ToolbarWidget extends StatelessWidget {
           _presetButton(context, canvas, '桌面', 1440, 900),
           _divider(),
           _btn(
-            proto.isPreviewMode ? Icons.edit_outlined : Icons.play_arrow_outlined,
+            proto.isPreviewMode
+                ? Icons.edit_outlined
+                : Icons.play_arrow_outlined,
             proto.isPreviewMode ? '退出预览' : '预览',
-            () => proto.isPreviewMode ? proto.exitPreview() : proto.enterPreview(),
+            () => proto.isPreviewMode
+                ? proto.exitPreview()
+                : proto.enterPreview(),
           ),
         ],
       ),
@@ -64,18 +74,22 @@ class ToolbarWidget extends StatelessWidget {
 
   Widget _btn(IconData icon, String tooltip, VoidCallback? onPressed) {
     return IconButton(
-      icon: Icon(icon, color: onPressed != null ? Colors.white70 : Colors.white30, size: 18),
+      icon: Icon(icon,
+          color: onPressed != null ? Colors.white70 : Colors.white30, size: 18),
       onPressed: onPressed,
       tooltip: tooltip,
     );
   }
 
   Widget _divider() => Container(
-        width: 1, height: 24, color: Colors.white24,
+        width: 1,
+        height: 24,
+        color: Colors.white24,
         margin: const EdgeInsets.symmetric(horizontal: 4),
       );
 
-  Widget _presetButton(BuildContext context, CanvasProvider canvas, String label, double w, double h) {
+  Widget _presetButton(BuildContext context, CanvasProvider canvas,
+      String label, double w, double h) {
     return TextButton(
       onPressed: () => canvas.updateCanvasConfig(width: w, height: h),
       style: TextButton.styleFrom(
@@ -84,18 +98,21 @@ class ToolbarWidget extends StatelessWidget {
         minimumSize: Size.zero,
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),
-      child: Text('$label ${w.toInt()}×${h.toInt()}', style: const TextStyle(fontSize: 11)),
+      child: Text('$label ${w.toInt()}×${h.toInt()}',
+          style: const TextStyle(fontSize: 11)),
     );
   }
 
-  void _confirmNew(BuildContext context, PrototypeProvider proto, CanvasProvider canvas) {
+  void _confirmNew(
+      BuildContext context, PrototypeProvider proto, CanvasProvider canvas) {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
         title: const Text('新建原型'),
         content: const Text('当前未保存的内容将丢失，确认新建？'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('取消')),
+          TextButton(
+              onPressed: () => Navigator.pop(context), child: const Text('取消')),
           TextButton(
             onPressed: () {
               proto.newPrototype(canvas);

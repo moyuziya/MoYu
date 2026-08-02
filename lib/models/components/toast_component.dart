@@ -37,7 +37,8 @@ class ToastComponent extends ComponentModel {
   factory ToastComponent.fromJson(Map<String, dynamic> json) {
     final c = ToastComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -52,7 +53,9 @@ class ToastComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        message: message, toastType: toastType,
-        backgroundColor: backgroundColor, textColor: textColor,
+        message: message,
+        toastType: toastType,
+        backgroundColor: backgroundColor,
+        textColor: textColor,
       );
 }

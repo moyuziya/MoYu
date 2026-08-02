@@ -27,7 +27,11 @@ class ComponentLibrary extends StatelessWidget {
         {'type': 'radio', 'label': '单选框', 'icon': Icons.radio_button_checked},
         {'type': 'toggle', 'label': '开关', 'icon': Icons.toggle_on_outlined},
         {'type': 'slider', 'label': '滑块', 'icon': Icons.linear_scale},
-        {'type': 'select', 'label': '下拉选择', 'icon': Icons.arrow_drop_down_circle_outlined},
+        {
+          'type': 'select',
+          'label': '下拉选择',
+          'icon': Icons.arrow_drop_down_circle_outlined
+        },
       ],
     },
     {
@@ -35,7 +39,11 @@ class ComponentLibrary extends StatelessWidget {
       'items': [
         {'type': 'navbar', 'label': '导航栏', 'icon': Icons.web_asset},
         {'type': 'tabbar', 'label': '标签栏', 'icon': Icons.tab_outlined},
-        {'type': 'sidebar', 'label': '侧边栏', 'icon': Icons.view_sidebar_outlined},
+        {
+          'type': 'sidebar',
+          'label': '侧边栏',
+          'icon': Icons.view_sidebar_outlined
+        },
         {'type': 'breadcrumb', 'label': '面包屑', 'icon': Icons.more_horiz},
         {'type': 'pagination', 'label': '分页', 'icon': Icons.last_page},
         {'type': 'stepper', 'label': '步骤条', 'icon': Icons.linear_scale},
@@ -48,7 +56,11 @@ class ComponentLibrary extends StatelessWidget {
         {'type': 'list_item', 'label': '列表项', 'icon': Icons.list_alt_outlined},
         {'type': 'badge', 'label': '徽标', 'icon': Icons.fiber_manual_record},
         {'type': 'tag', 'label': '标签', 'icon': Icons.label_outline},
-        {'type': 'avatar', 'label': '头像', 'icon': Icons.account_circle_outlined},
+        {
+          'type': 'avatar',
+          'label': '头像',
+          'icon': Icons.account_circle_outlined
+        },
         {'type': 'progress_bar', 'label': '进度条', 'icon': Icons.horizontal_rule},
         {'type': 'stat_card', 'label': '统计卡片', 'icon': Icons.bar_chart},
       ],
@@ -68,8 +80,16 @@ class ComponentLibrary extends StatelessWidget {
       'items': [
         {'type': 'container', 'label': '容器', 'icon': Icons.crop_square},
         {'type': 'tab_panel', 'label': '标签面板', 'icon': Icons.tab},
-        {'type': 'row_layout', 'label': '行布局', 'icon': Icons.view_column_outlined},
-        {'type': 'column_layout', 'label': '列布局', 'icon': Icons.view_agenda_outlined},
+        {
+          'type': 'row_layout',
+          'label': '行布局',
+          'icon': Icons.view_column_outlined
+        },
+        {
+          'type': 'column_layout',
+          'label': '列布局',
+          'icon': Icons.view_agenda_outlined
+        },
       ],
     },
   ];
@@ -84,16 +104,23 @@ class ComponentLibrary extends StatelessWidget {
         children: [
           const Padding(
             padding: EdgeInsets.fromLTRB(12, 14, 12, 8),
-            child: Text('组件库', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF555555))),
+            child: Text('组件库',
+                style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF555555))),
           ),
           const Divider(height: 1),
           Expanded(
             child: ListView(
               padding: EdgeInsets.zero,
-              children: _categories.map((cat) => _CategorySection(
-                label: cat['label'] as String,
-                items: (cat['items'] as List).cast<Map<String, Object>>(),
-              )).toList(),
+              children: _categories
+                  .map((cat) => _CategorySection(
+                        label: cat['label'] as String,
+                        items:
+                            (cat['items'] as List).cast<Map<String, Object>>(),
+                      ))
+                  .toList(),
             ),
           ),
         ],
@@ -116,14 +143,20 @@ class _CategorySection extends StatelessWidget {
         tilePadding: const EdgeInsets.symmetric(horizontal: 12),
         childrenPadding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
         initiallyExpanded: true,
-        title: Text(label, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF777777))),
+        title: Text(label,
+            style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF777777))),
         iconColor: const Color(0xFF999999),
         collapsedIconColor: const Color(0xFF999999),
-        children: items.map((item) => _ComponentItem(
-          type: item['type'] as String,
-          label: item['label'] as String,
-          icon: item['icon'] as IconData,
-        )).toList(),
+        children: items
+            .map((item) => _ComponentItem(
+                  type: item['type'] as String,
+                  label: item['label'] as String,
+                  icon: item['icon'] as IconData,
+                ))
+            .toList(),
       ),
     );
   }
@@ -134,7 +167,8 @@ class _ComponentItem extends StatelessWidget {
   final String label;
   final IconData icon;
 
-  const _ComponentItem({required this.type, required this.label, required this.icon});
+  const _ComponentItem(
+      {required this.type, required this.label, required this.icon});
 
   @override
   Widget build(BuildContext context) {
@@ -174,7 +208,10 @@ class _ComponentItem extends StatelessWidget {
       child: Row(children: [
         Icon(icon, size: 14, color: const Color(0xFF666666)),
         const SizedBox(width: 7),
-        Expanded(child: Text(label, style: const TextStyle(fontSize: 12, color: Color(0xFF333333)), overflow: TextOverflow.ellipsis)),
+        Expanded(
+            child: Text(label,
+                style: const TextStyle(fontSize: 12, color: Color(0xFF333333)),
+                overflow: TextOverflow.ellipsis)),
       ]),
     );
   }

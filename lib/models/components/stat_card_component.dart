@@ -41,7 +41,8 @@ class StatCardComponent extends ComponentModel {
   factory StatCardComponent.fromJson(Map<String, dynamic> json) {
     final c = StatCardComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -56,7 +57,10 @@ class StatCardComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        title: title, value: value, trend: trend,
-        trendUp: trendUp, backgroundColor: backgroundColor,
+        title: title,
+        value: value,
+        trend: trend,
+        trendUp: trendUp,
+        backgroundColor: backgroundColor,
       );
 }

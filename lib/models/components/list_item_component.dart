@@ -37,7 +37,8 @@ class ListItemComponent extends ComponentModel {
   factory ListItemComponent.fromJson(Map<String, dynamic> json) {
     final c = ListItemComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -52,7 +53,9 @@ class ListItemComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        title: title, subtitle: subtitle,
-        showArrow: showArrow, showDivider: showDivider,
+        title: title,
+        subtitle: subtitle,
+        showArrow: showArrow,
+        showDivider: showDivider,
       );
 }

@@ -115,46 +115,51 @@ class PageModel {
 
   static ComponentModel? parseComponent(Map<String, dynamic> json) {
     final type = json['type'] as String?;
-    switch (type) {
-      case 'text': return TextComponent.fromJson(json);
-      case 'button': return ButtonComponent.fromJson(json);
-      case 'input': return InputComponent.fromJson(json);
-      case 'container': return ContainerComponent.fromJson(json);
-      case 'image': return ImageComponent.fromJson(json);
-      case 'heading': return HeadingComponent.fromJson(json);
-      case 'paragraph': return ParagraphComponent.fromJson(json);
-      case 'icon': return IconComponent.fromJson(json);
-      case 'divider': return DividerComponent.fromJson(json);
-      case 'rectangle': return ShapeComponent.fromJson(json);
-      case 'circle': return ShapeComponent.fromJson(json);
-      case 'textarea': return TextareaComponent.fromJson(json);
-      case 'checkbox': return CheckboxComponent.fromJson(json);
-      case 'radio': return RadioComponent.fromJson(json);
-      case 'toggle': return ToggleComponent.fromJson(json);
-      case 'slider': return SliderComponent.fromJson(json);
-      case 'select': return SelectComponent.fromJson(json);
-      case 'navbar': return NavbarComponent.fromJson(json);
-      case 'tabbar': return TabbarComponent.fromJson(json);
-      case 'sidebar': return SidebarComponent.fromJson(json);
-      case 'breadcrumb': return BreadcrumbComponent.fromJson(json);
-      case 'pagination': return PaginationComponent.fromJson(json);
-      case 'stepper': return StepperComponent.fromJson(json);
-      case 'card': return CardComponent.fromJson(json);
-      case 'list_item': return ListItemComponent.fromJson(json);
-      case 'badge': return BadgeComponent.fromJson(json);
-      case 'tag': return TagComponent.fromJson(json);
-      case 'avatar': return AvatarComponent.fromJson(json);
-      case 'progress_bar': return ProgressBarComponent.fromJson(json);
-      case 'stat_card': return StatCardComponent.fromJson(json);
-      case 'modal': return ModalComponent.fromJson(json);
-      case 'toast': return ToastComponent.fromJson(json);
-      case 'alert': return AlertComponent.fromJson(json);
-      case 'loading': return LoadingComponent.fromJson(json);
-      case 'empty_state': return EmptyStateComponent.fromJson(json);
-      case 'tab_panel': return TabPanelComponent.fromJson(json);
-      case 'row_layout': return RowLayoutComponent.fromJson(json);
-      case 'column_layout': return ColumnLayoutComponent.fromJson(json);
-      default: return null;
-    }
+    final ComponentModel? component = switch (type) {
+      'text' => TextComponent.fromJson(json),
+      'button' => ButtonComponent.fromJson(json),
+      'input' => InputComponent.fromJson(json),
+      'container' => ContainerComponent.fromJson(json),
+      'image' => ImageComponent.fromJson(json),
+      'heading' => HeadingComponent.fromJson(json),
+      'paragraph' => ParagraphComponent.fromJson(json),
+      'icon' => IconComponent.fromJson(json),
+      'divider' => DividerComponent.fromJson(json),
+      'rectangle' || 'circle' => ShapeComponent.fromJson(json),
+      'textarea' => TextareaComponent.fromJson(json),
+      'checkbox' => CheckboxComponent.fromJson(json),
+      'radio' => RadioComponent.fromJson(json),
+      'toggle' => ToggleComponent.fromJson(json),
+      'slider' => SliderComponent.fromJson(json),
+      'select' => SelectComponent.fromJson(json),
+      'navbar' => NavbarComponent.fromJson(json),
+      'tabbar' => TabbarComponent.fromJson(json),
+      'sidebar' => SidebarComponent.fromJson(json),
+      'breadcrumb' => BreadcrumbComponent.fromJson(json),
+      'pagination' => PaginationComponent.fromJson(json),
+      'stepper' => StepperComponent.fromJson(json),
+      'card' => CardComponent.fromJson(json),
+      'list_item' => ListItemComponent.fromJson(json),
+      'badge' => BadgeComponent.fromJson(json),
+      'tag' => TagComponent.fromJson(json),
+      'avatar' => AvatarComponent.fromJson(json),
+      'progress_bar' => ProgressBarComponent.fromJson(json),
+      'stat_card' => StatCardComponent.fromJson(json),
+      'modal' => ModalComponent.fromJson(json),
+      'toast' => ToastComponent.fromJson(json),
+      'alert' => AlertComponent.fromJson(json),
+      'loading' => LoadingComponent.fromJson(json),
+      'empty_state' => EmptyStateComponent.fromJson(json),
+      'tab_panel' => TabPanelComponent.fromJson(json),
+      'row_layout' => RowLayoutComponent.fromJson(json),
+      'column_layout' => ColumnLayoutComponent.fromJson(json),
+      _ => null,
+    };
+
+    if (component == null) return null;
+    component.interactions = ComponentModel.interactionsFromJson(json);
+    component.semanticLabel = json['semanticLabel'] as String?;
+    component.componentGroup = json['componentGroup'] as String?;
+    return component;
   }
 }

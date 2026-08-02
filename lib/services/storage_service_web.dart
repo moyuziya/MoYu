@@ -2,7 +2,8 @@
 import 'dart:html' as html;
 
 class StoragePlatform {
-  static Future<void> writeFile(String dir, String fileName, String content) async {
+  static Future<void> writeFile(
+      String dir, String fileName, String content) async {
     html.window.localStorage['${dir}_$fileName'] = content;
   }
 

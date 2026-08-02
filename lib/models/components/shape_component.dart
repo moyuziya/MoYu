@@ -39,7 +39,8 @@ class ShapeComponent extends ComponentModel {
     final c = ShapeComponent(
       id: json['id'] as String,
       type: json['type'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -55,7 +56,9 @@ class ShapeComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        fillColor: fillColor, strokeColor: strokeColor,
-        strokeWidth: strokeWidth, borderRadius: borderRadius,
+        fillColor: fillColor,
+        strokeColor: strokeColor,
+        strokeWidth: strokeWidth,
+        borderRadius: borderRadius,
       );
 }

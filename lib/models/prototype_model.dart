@@ -27,14 +27,16 @@ class PrototypeModel {
       this.pages = pages;
       this.startPageId = startPageId ?? pages.first.id;
     } else {
-      final firstPage = PageModel(id: const Uuid().v4(), name: '页面 1', order: 0);
+      final firstPage =
+          PageModel(id: const Uuid().v4(), name: '页面 1', order: 0);
       this.pages = [firstPage];
       this.startPageId = startPageId ?? firstPage.id;
     }
   }
 
-  PageModel? get currentPage =>
-      pages.isEmpty ? null : pages.firstWhere((p) => p.id == startPageId, orElse: () => pages.first);
+  PageModel? get currentPage => pages.isEmpty
+      ? null
+      : pages.firstWhere((p) => p.id == startPageId, orElse: () => pages.first);
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -67,7 +69,9 @@ class PrototypeModel {
         id: json['id'] as String? ?? const Uuid().v4(),
         name: json['name'] as String? ?? '未命名原型',
         version: '2.0.0',
-        description: (json['metadata'] as Map<String, dynamic>?)?['description'] as String? ?? '',
+        description: (json['metadata'] as Map<String, dynamic>?)?['description']
+                as String? ??
+            '',
         pages: [page],
       );
     }

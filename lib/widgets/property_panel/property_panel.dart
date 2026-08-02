@@ -25,11 +25,13 @@ class PropertyPanel extends StatelessWidget {
   }
 
   Widget _empty() => const Center(
-        child: Text('选中组件后\n可编辑属性', textAlign: TextAlign.center,
+        child: Text('选中组件后\n可编辑属性',
+            textAlign: TextAlign.center,
             style: TextStyle(color: Color(0xFFAAAAAA), fontSize: 13)),
       );
 
-  Widget _buildPanel(BuildContext context, CanvasProvider provider, dynamic comp) {
+  Widget _buildPanel(
+      BuildContext context, CanvasProvider provider, dynamic comp) {
     return ListView(
       padding: const EdgeInsets.all(12),
       children: [
@@ -52,85 +54,150 @@ class PropertyPanel extends StatelessWidget {
 
   Widget _sectionTitle(String title) => Padding(
         padding: const EdgeInsets.only(bottom: 8),
-        child: Text(title, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF888888))),
+        child: Text(title,
+            style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF888888))),
       );
 
   Widget _xyRow(BuildContext context, CanvasProvider provider, dynamic comp) {
     return Row(children: [
-      Expanded(child: _numField('X', comp.position.dx, (v) => provider.moveComponent(comp.id, Offset(v, comp.position.dy)))),
+      Expanded(
+          child: _numField(
+              'X',
+              comp.position.dx,
+              (v) => provider.moveComponent(
+                  comp.id, Offset(v, comp.position.dy)))),
       const SizedBox(width: 8),
-      Expanded(child: _numField('Y', comp.position.dy, (v) => provider.moveComponent(comp.id, Offset(comp.position.dx, v)))),
+      Expanded(
+          child: _numField(
+              'Y',
+              comp.position.dy,
+              (v) => provider.moveComponent(
+                  comp.id, Offset(comp.position.dx, v)))),
     ]);
   }
 
   Widget _whRow(BuildContext context, CanvasProvider provider, dynamic comp) {
     return Row(children: [
-      Expanded(child: _numField('W', comp.size.width, (v) => provider.resizeComponent(comp.id, Size(v, comp.size.height)))),
+      Expanded(
+          child: _numField(
+              'W',
+              comp.size.width,
+              (v) => provider.resizeComponent(
+                  comp.id, Size(v, comp.size.height)))),
       const SizedBox(width: 8),
-      Expanded(child: _numField('H', comp.size.height, (v) => provider.resizeComponent(comp.id, Size(comp.size.width, v)))),
+      Expanded(
+          child: _numField(
+              'H',
+              comp.size.height,
+              (v) =>
+                  provider.resizeComponent(comp.id, Size(comp.size.width, v)))),
     ]);
   }
 
-  List<Widget> _componentProps(BuildContext context, CanvasProvider provider, dynamic comp) {
+  List<Widget> _componentProps(
+      BuildContext context, CanvasProvider provider, dynamic comp) {
     if (comp is TextComponent) return _textProps(context, provider, comp);
     if (comp is ButtonComponent) return _buttonProps(context, provider, comp);
     if (comp is InputComponent) return _inputProps(context, provider, comp);
-    if (comp is ContainerComponent) return _containerProps(context, provider, comp);
+    if (comp is ContainerComponent) {
+      return _containerProps(context, provider, comp);
+    }
     if (comp is ImageComponent) return _imageProps(context, provider, comp);
     return [];
   }
 
-  List<Widget> _textProps(BuildContext context, CanvasProvider p, TextComponent c) => [
-        _textField('文本内容', c.text, (v) => p.updateComponentProperty(c.id, 'text', v)),
-        _numField('字号', c.fontSize, (v) => p.updateComponentProperty(c.id, 'fontSize', v)),
-        _colorField(context, '颜色', c.color, (v) => p.updateComponentProperty(c.id, 'color', v)),
-        _dropdownField('对齐', c.alignment, ['left', 'center', 'right'], (v) => p.updateComponentProperty(c.id, 'alignment', v)),
-        _dropdownField('字重', c.fontWeight, ['normal', 'bold'], (v) => p.updateComponentProperty(c.id, 'fontWeight', v)),
+  List<Widget> _textProps(
+          BuildContext context, CanvasProvider p, TextComponent c) =>
+      [
+        _textField(
+            '文本内容', c.text, (v) => p.updateComponentProperty(c.id, 'text', v)),
+        _numField('字号', c.fontSize,
+            (v) => p.updateComponentProperty(c.id, 'fontSize', v)),
+        _colorField(context, '颜色', c.color,
+            (v) => p.updateComponentProperty(c.id, 'color', v)),
+        _dropdownField('对齐', c.alignment, ['left', 'center', 'right'],
+            (v) => p.updateComponentProperty(c.id, 'alignment', v)),
+        _dropdownField('字重', c.fontWeight, ['normal', 'bold'],
+            (v) => p.updateComponentProperty(c.id, 'fontWeight', v)),
       ];
 
-  List<Widget> _buttonProps(BuildContext context, CanvasProvider p, ButtonComponent c) => [
-        _textField('按钮文字', c.text, (v) => p.updateComponentProperty(c.id, 'text', v)),
-        _numField('字号', c.fontSize, (v) => p.updateComponentProperty(c.id, 'fontSize', v)),
-        _colorField(context, '背景色', c.backgroundColor, (v) => p.updateComponentProperty(c.id, 'backgroundColor', v)),
-        _colorField(context, '文字色', c.textColor, (v) => p.updateComponentProperty(c.id, 'textColor', v)),
-        _numField('圆角', c.borderRadius, (v) => p.updateComponentProperty(c.id, 'borderRadius', v)),
+  List<Widget> _buttonProps(
+          BuildContext context, CanvasProvider p, ButtonComponent c) =>
+      [
+        _textField(
+            '按钮文字', c.text, (v) => p.updateComponentProperty(c.id, 'text', v)),
+        _numField('字号', c.fontSize,
+            (v) => p.updateComponentProperty(c.id, 'fontSize', v)),
+        _colorField(context, '背景色', c.backgroundColor,
+            (v) => p.updateComponentProperty(c.id, 'backgroundColor', v)),
+        _colorField(context, '文字色', c.textColor,
+            (v) => p.updateComponentProperty(c.id, 'textColor', v)),
+        _numField('圆角', c.borderRadius,
+            (v) => p.updateComponentProperty(c.id, 'borderRadius', v)),
       ];
 
-  List<Widget> _inputProps(BuildContext context, CanvasProvider p, InputComponent c) => [
-        _textField('占位文字', c.placeholder, (v) => p.updateComponentProperty(c.id, 'placeholder', v)),
-        _numField('字号', c.fontSize, (v) => p.updateComponentProperty(c.id, 'fontSize', v)),
-        _colorField(context, '边框色', c.borderColor, (v) => p.updateComponentProperty(c.id, 'borderColor', v)),
-        _numField('圆角', c.borderRadius, (v) => p.updateComponentProperty(c.id, 'borderRadius', v)),
+  List<Widget> _inputProps(
+          BuildContext context, CanvasProvider p, InputComponent c) =>
+      [
+        _textField('占位文字', c.placeholder,
+            (v) => p.updateComponentProperty(c.id, 'placeholder', v)),
+        _numField('字号', c.fontSize,
+            (v) => p.updateComponentProperty(c.id, 'fontSize', v)),
+        _colorField(context, '边框色', c.borderColor,
+            (v) => p.updateComponentProperty(c.id, 'borderColor', v)),
+        _numField('圆角', c.borderRadius,
+            (v) => p.updateComponentProperty(c.id, 'borderRadius', v)),
       ];
 
-  List<Widget> _containerProps(BuildContext context, CanvasProvider p, ContainerComponent c) => [
-        _colorField(context, '背景色', c.backgroundColor, (v) => p.updateComponentProperty(c.id, 'backgroundColor', v)),
-        _colorField(context, '边框色', c.borderColor, (v) => p.updateComponentProperty(c.id, 'borderColor', v)),
-        _numField('边框宽', c.borderWidth, (v) => p.updateComponentProperty(c.id, 'borderWidth', v)),
-        _numField('圆角', c.borderRadius, (v) => p.updateComponentProperty(c.id, 'borderRadius', v)),
+  List<Widget> _containerProps(
+          BuildContext context, CanvasProvider p, ContainerComponent c) =>
+      [
+        _colorField(context, '背景色', c.backgroundColor,
+            (v) => p.updateComponentProperty(c.id, 'backgroundColor', v)),
+        _colorField(context, '边框色', c.borderColor,
+            (v) => p.updateComponentProperty(c.id, 'borderColor', v)),
+        _numField('边框宽', c.borderWidth,
+            (v) => p.updateComponentProperty(c.id, 'borderWidth', v)),
+        _numField('圆角', c.borderRadius,
+            (v) => p.updateComponentProperty(c.id, 'borderRadius', v)),
       ];
 
-  List<Widget> _imageProps(BuildContext context, CanvasProvider p, ImageComponent c) => [
-        _colorField(context, '背景色', c.backgroundColor, (v) => p.updateComponentProperty(c.id, 'backgroundColor', v)),
-        _numField('圆角', c.borderRadius, (v) => p.updateComponentProperty(c.id, 'borderRadius', v)),
-        _dropdownField('填充方式', c.fit, ['cover', 'contain', 'fill'], (v) => p.updateComponentProperty(c.id, 'fit', v)),
+  List<Widget> _imageProps(
+          BuildContext context, CanvasProvider p, ImageComponent c) =>
+      [
+        _colorField(context, '背景色', c.backgroundColor,
+            (v) => p.updateComponentProperty(c.id, 'backgroundColor', v)),
+        _numField('圆角', c.borderRadius,
+            (v) => p.updateComponentProperty(c.id, 'borderRadius', v)),
+        _dropdownField('填充方式', c.fit, ['cover', 'contain', 'fill'],
+            (v) => p.updateComponentProperty(c.id, 'fit', v)),
       ];
 
-  Widget _numField(String label, double value, void Function(double) onChanged) {
+  Widget _numField(
+      String label, double value, void Function(double) onChanged) {
     final ctrl = TextEditingController(text: value.toStringAsFixed(1));
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(children: [
-        SizedBox(width: 36, child: Text(label, style: const TextStyle(fontSize: 12, color: Color(0xFF666666)))),
+        SizedBox(
+            width: 36,
+            child: Text(label,
+                style:
+                    const TextStyle(fontSize: 12, color: Color(0xFF666666)))),
         Expanded(
           child: SizedBox(
             height: 30,
             child: TextField(
               controller: ctrl,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true),
               style: const TextStyle(fontSize: 12),
               decoration: const InputDecoration(
-                contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 border: OutlineInputBorder(),
                 isDense: true,
               ),
@@ -145,12 +212,17 @@ class PropertyPanel extends StatelessWidget {
     );
   }
 
-  Widget _textField(String label, String value, void Function(String) onChanged) {
+  Widget _textField(
+      String label, String value, void Function(String) onChanged) {
     final ctrl = TextEditingController(text: value);
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(children: [
-        SizedBox(width: 52, child: Text(label, style: const TextStyle(fontSize: 12, color: Color(0xFF666666)))),
+        SizedBox(
+            width: 52,
+            child: Text(label,
+                style:
+                    const TextStyle(fontSize: 12, color: Color(0xFF666666)))),
         Expanded(
           child: SizedBox(
             height: 30,
@@ -158,7 +230,8 @@ class PropertyPanel extends StatelessWidget {
               controller: ctrl,
               style: const TextStyle(fontSize: 12),
               decoration: const InputDecoration(
-                contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 border: OutlineInputBorder(),
                 isDense: true,
               ),
@@ -170,15 +243,21 @@ class PropertyPanel extends StatelessWidget {
     );
   }
 
-  Widget _colorField(BuildContext context, String label, String hexColor, void Function(String) onChanged) {
+  Widget _colorField(BuildContext context, String label, String hexColor,
+      void Function(String) onChanged) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(children: [
-        SizedBox(width: 52, child: Text(label, style: const TextStyle(fontSize: 12, color: Color(0xFF666666)))),
+        SizedBox(
+            width: 52,
+            child: Text(label,
+                style:
+                    const TextStyle(fontSize: 12, color: Color(0xFF666666)))),
         GestureDetector(
           onTap: () => _showColorPicker(context, hexColor, onChanged),
           child: Container(
-            width: 28, height: 28,
+            width: 28,
+            height: 28,
             decoration: BoxDecoration(
               color: ColorUtils.fromHex(hexColor),
               border: Border.all(color: const Color(0xFFCCCCCC)),
@@ -187,12 +266,14 @@ class PropertyPanel extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        Text(hexColor, style: const TextStyle(fontSize: 11, color: Color(0xFF888888))),
+        Text(hexColor,
+            style: const TextStyle(fontSize: 11, color: Color(0xFF888888))),
       ]),
     );
   }
 
-  void _showColorPicker(BuildContext context, String current, void Function(String) onChanged) {
+  void _showColorPicker(
+      BuildContext context, String current, void Function(String) onChanged) {
     Color pickerColor = ColorUtils.fromHex(current);
     showDialog(
       context: context,
@@ -205,7 +286,8 @@ class PropertyPanel extends StatelessWidget {
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('取消')),
+          TextButton(
+              onPressed: () => Navigator.pop(context), child: const Text('取消')),
           TextButton(
             onPressed: () {
               onChanged(ColorUtils.toHex(pickerColor));
@@ -218,11 +300,16 @@ class PropertyPanel extends StatelessWidget {
     );
   }
 
-  Widget _dropdownField(String label, String value, List<String> options, void Function(String) onChanged) {
+  Widget _dropdownField(String label, String value, List<String> options,
+      void Function(String) onChanged) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(children: [
-        SizedBox(width: 52, child: Text(label, style: const TextStyle(fontSize: 12, color: Color(0xFF666666)))),
+        SizedBox(
+            width: 52,
+            child: Text(label,
+                style:
+                    const TextStyle(fontSize: 12, color: Color(0xFF666666)))),
         Expanded(
           child: SizedBox(
             height: 30,
@@ -230,13 +317,18 @@ class PropertyPanel extends StatelessWidget {
               value: value,
               isDense: true,
               decoration: const InputDecoration(
-                contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 border: OutlineInputBorder(),
                 isDense: true,
               ),
               style: const TextStyle(fontSize: 12, color: Colors.black87),
-              items: options.map((o) => DropdownMenuItem(value: o, child: Text(o))).toList(),
-              onChanged: (v) { if (v != null) onChanged(v); },
+              items: options
+                  .map((o) => DropdownMenuItem(value: o, child: Text(o)))
+                  .toList(),
+              onChanged: (v) {
+                if (v != null) onChanged(v);
+              },
             ),
           ),
         ),

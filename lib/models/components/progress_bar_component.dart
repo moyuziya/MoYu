@@ -37,7 +37,8 @@ class ProgressBarComponent extends ComponentModel {
   factory ProgressBarComponent.fromJson(Map<String, dynamic> json) {
     final c = ProgressBarComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -52,7 +53,9 @@ class ProgressBarComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        value: value, color: color,
-        backgroundColor: backgroundColor, borderRadius: borderRadius,
+        value: value,
+        color: color,
+        backgroundColor: backgroundColor,
+        borderRadius: borderRadius,
       );
 }

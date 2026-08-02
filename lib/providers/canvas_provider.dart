@@ -59,7 +59,10 @@ class CanvasProvider extends ChangeNotifier {
     final component = ComponentFactory.create(type, position: position);
     component.zIndex = _page!.components.isEmpty
         ? 0
-        : _page!.components.map((c) => c.zIndex).reduce((a, b) => a > b ? a : b) + 1;
+        : _page!.components
+                .map((c) => c.zIndex)
+                .reduce((a, b) => a > b ? a : b) +
+            1;
     _page!.components.add(component);
     _selectedId = component.id;
     notifyListeners();
@@ -115,13 +118,15 @@ class CanvasProvider extends ChangeNotifier {
     switch (handle) {
       case ResizeHandle.topLeft:
         pos = Offset(pos.dx + d.dx, pos.dy + d.dy);
-        w -= d.dx; h -= d.dy;
+        w -= d.dx;
+        h -= d.dy;
       case ResizeHandle.topCenter:
         pos = Offset(pos.dx, pos.dy + d.dy);
         h -= d.dy;
       case ResizeHandle.topRight:
         pos = Offset(pos.dx, pos.dy + d.dy);
-        w += d.dx; h -= d.dy;
+        w += d.dx;
+        h -= d.dy;
       case ResizeHandle.middleLeft:
         pos = Offset(pos.dx + d.dx, pos.dy);
         w -= d.dx;
@@ -129,15 +134,23 @@ class CanvasProvider extends ChangeNotifier {
         w += d.dx;
       case ResizeHandle.bottomLeft:
         pos = Offset(pos.dx + d.dx, pos.dy);
-        w -= d.dx; h += d.dy;
+        w -= d.dx;
+        h += d.dy;
       case ResizeHandle.bottomCenter:
         h += d.dy;
       case ResizeHandle.bottomRight:
-        w += d.dx; h += d.dy;
+        w += d.dx;
+        h += d.dy;
     }
 
-    if (w < 20) { if (handle.isLeft) pos = Offset(pos.dx - (20 - w), pos.dy); w = 20; }
-    if (h < 20) { if (handle.isTop) pos = Offset(pos.dx, pos.dy - (20 - h)); h = 20; }
+    if (w < 20) {
+      if (handle.isLeft) pos = Offset(pos.dx - (20 - w), pos.dy);
+      w = 20;
+    }
+    if (h < 20) {
+      if (handle.isTop) pos = Offset(pos.dx, pos.dy - (20 - h));
+      h = 20;
+    }
 
     comp.position = pos;
     comp.size = Size(w, h);
@@ -175,7 +188,8 @@ class CanvasProvider extends ChangeNotifier {
     if (_page == null) return;
     final idx = _page!.components.indexWhere((c) => c.id == id);
     if (idx == -1) return;
-    final maxZ = _page!.components.map((c) => c.zIndex).reduce((a, b) => a > b ? a : b);
+    final maxZ =
+        _page!.components.map((c) => c.zIndex).reduce((a, b) => a > b ? a : b);
     _page!.components[idx].zIndex = maxZ + 1;
     notifyListeners();
   }
@@ -184,7 +198,8 @@ class CanvasProvider extends ChangeNotifier {
     if (_page == null) return;
     final idx = _page!.components.indexWhere((c) => c.id == id);
     if (idx == -1) return;
-    final minZ = _page!.components.map((c) => c.zIndex).reduce((a, b) => a < b ? a : b);
+    final minZ =
+        _page!.components.map((c) => c.zIndex).reduce((a, b) => a < b ? a : b);
     _page!.components[idx].zIndex = minZ - 1;
     notifyListeners();
   }
@@ -201,11 +216,18 @@ class CanvasProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void updateCanvasConfig({double? width, double? height, String? backgroundColor, bool? snapToGrid, double? gridSize}) {
+  void updateCanvasConfig(
+      {double? width,
+      double? height,
+      String? backgroundColor,
+      bool? snapToGrid,
+      double? gridSize}) {
     if (_page == null) return;
     if (width != null) _page!.canvas.width = width;
     if (height != null) _page!.canvas.height = height;
-    if (backgroundColor != null) _page!.canvas.backgroundColor = backgroundColor;
+    if (backgroundColor != null) {
+      _page!.canvas.backgroundColor = backgroundColor;
+    }
     if (snapToGrid != null) _page!.canvas.snapToGrid = snapToGrid;
     if (gridSize != null) _page!.canvas.gridSize = gridSize;
     notifyListeners();
@@ -252,10 +274,16 @@ class CanvasProvider extends ChangeNotifier {
 
 /// 8个缩放控制点
 enum ResizeHandle {
-  topLeft, topCenter, topRight,
-  middleLeft, middleRight,
-  bottomLeft, bottomCenter, bottomRight;
+  topLeft,
+  topCenter,
+  topRight,
+  middleLeft,
+  middleRight,
+  bottomLeft,
+  bottomCenter,
+  bottomRight;
 
-  bool get isLeft => this == topLeft || this == middleLeft || this == bottomLeft;
+  bool get isLeft =>
+      this == topLeft || this == middleLeft || this == bottomLeft;
   bool get isTop => this == topLeft || this == topCenter || this == topRight;
 }
