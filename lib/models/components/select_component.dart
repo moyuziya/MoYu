@@ -38,7 +38,8 @@ class SelectComponent extends ComponentModel {
   factory SelectComponent.fromJson(Map<String, dynamic> json) {
     final c = SelectComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -53,7 +54,9 @@ class SelectComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        placeholder: placeholder, options: List.from(options),
-        borderColor: borderColor, borderRadius: borderRadius,
+        placeholder: placeholder,
+        options: List.from(options),
+        borderColor: borderColor,
+        borderRadius: borderRadius,
       );
 }

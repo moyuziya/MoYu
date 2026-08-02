@@ -33,7 +33,8 @@ class LoadingComponent extends ComponentModel {
   factory LoadingComponent.fromJson(Map<String, dynamic> json) {
     final c = LoadingComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -48,6 +49,8 @@ class LoadingComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        color: color, loadingSize: loadingSize, label: label,
+        color: color,
+        loadingSize: loadingSize,
+        label: label,
       );
 }

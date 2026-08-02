@@ -37,7 +37,8 @@ class TagComponent extends ComponentModel {
   factory TagComponent.fromJson(Map<String, dynamic> json) {
     final c = TagComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -52,7 +53,9 @@ class TagComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        text: text, backgroundColor: backgroundColor,
-        textColor: textColor, borderRadius: borderRadius,
+        text: text,
+        backgroundColor: backgroundColor,
+        textColor: textColor,
+        borderRadius: borderRadius,
       );
 }

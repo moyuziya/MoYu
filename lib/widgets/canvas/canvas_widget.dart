@@ -30,7 +30,8 @@ class _CanvasWidgetState extends State<CanvasWidget> {
     final selectionP = context.watch<SelectionProvider>();
     final canvas = canvasP.canvasConfig;
     if (canvas == null) {
-      return const Center(child: Text('请选择或创建页面', style: TextStyle(color: Colors.grey)));
+      return const Center(
+          child: Text('请选择或创建页面', style: TextStyle(color: Colors.grey)));
     }
 
     return ClipRect(
@@ -41,13 +42,15 @@ class _CanvasWidgetState extends State<CanvasWidget> {
           canvasP.selectComponent(null);
         },
         onPanStart: (d) {
-          final canvasPos = _globalToCanvas(d.globalPosition, context, canvas, canvasP.scale);
+          final canvasPos =
+              _globalToCanvas(d.globalPosition, context, canvas, canvasP.scale);
           _isBoxSelecting = true;
           selectionP.startBoxSelect(canvasPos);
         },
         onPanUpdate: (d) {
           if (!_isBoxSelecting) return;
-          final canvasPos = _globalToCanvas(d.globalPosition, context, canvas, canvasP.scale);
+          final canvasPos =
+              _globalToCanvas(d.globalPosition, context, canvas, canvasP.scale);
           selectionP.updateBoxSelect(canvasPos);
         },
         onPanEnd: (_) {
@@ -55,7 +58,8 @@ class _CanvasWidgetState extends State<CanvasWidget> {
           _isBoxSelecting = false;
           final rects = <String, Rect>{};
           for (final c in canvasP.components) {
-            rects[c.id] = Rect.fromLTWH(c.position.dx, c.position.dy, c.size.width, c.size.height);
+            rects[c.id] = Rect.fromLTWH(
+                c.position.dx, c.position.dy, c.size.width, c.size.height);
           }
           selectionP.endBoxSelect(rects);
         },
@@ -69,17 +73,31 @@ class _CanvasWidgetState extends State<CanvasWidget> {
                 height: canvas.height,
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  boxShadow: [BoxShadow(color: Colors.black.withAlpha(40), blurRadius: 16, offset: const Offset(0, 4))],
+                  boxShadow: [
+                    BoxShadow(
+                        color: Colors.black.withAlpha(40),
+                        blurRadius: 16,
+                        offset: const Offset(0, 4))
+                  ],
                 ),
                 child: DragTarget<String>(
                   onAcceptWithDetails: (details) {
                     final screenSize = MediaQuery.of(context).size;
-                    final canvasLeft = (screenSize.width - 160 - 220 - canvas.width * canvasP.scale) / 2;
-                    final canvasTop = (screenSize.height - 48 - 44 - canvas.height * canvasP.scale) / 2;
+                    final canvasLeft = (screenSize.width -
+                            160 -
+                            220 -
+                            canvas.width * canvasP.scale) /
+                        2;
+                    final canvasTop = (screenSize.height -
+                            48 -
+                            44 -
+                            canvas.height * canvasP.scale) /
+                        2;
                     final x = (details.offset.dx - canvasLeft) / canvasP.scale;
                     final y = (details.offset.dy - canvasTop) / canvasP.scale;
                     canvasP.addComponent(details.data,
-                        position: Offset(x.clamp(0, canvas.width - 50), y.clamp(0, canvas.height - 30)));
+                        position: Offset(x.clamp(0, canvas.width - 50),
+                            y.clamp(0, canvas.height - 30)));
                     selectionP.select(canvasP.components.last.id);
                   },
                   builder: (context, _, __) => Stack(
@@ -91,7 +109,8 @@ class _CanvasWidgetState extends State<CanvasWidget> {
                         painter: _GridPainter(gridSize: canvas.gridSize),
                       ),
                       // 组件层
-                      ...canvasP.components.map((c) => _buildComponent(c, canvasP, selectionP)),
+                      ...canvasP.components
+                          .map((c) => _buildComponent(c, canvasP, selectionP)),
                       // 对齐辅助线
                       if (_guideLines.isNotEmpty)
                         Positioned.fill(
@@ -106,7 +125,8 @@ class _CanvasWidgetState extends State<CanvasWidget> {
                         Positioned.fill(
                           child: IgnorePointer(
                             child: CustomPaint(
-                              painter: _BoxSelectPainter(selectionP.selectionRect!),
+                              painter:
+                                  _BoxSelectPainter(selectionP.selectionRect!),
                             ),
                           ),
                         ),
@@ -121,8 +141,10 @@ class _CanvasWidgetState extends State<CanvasWidget> {
     );
   }
 
-  Widget _buildComponent(ComponentModel component, CanvasProvider canvasP, SelectionProvider selectionP) {
-    final isSelected = selectionP.isSelected(component.id) || canvasP.selectedId == component.id;
+  Widget _buildComponent(ComponentModel component, CanvasProvider canvasP,
+      SelectionProvider selectionP) {
+    final isSelected = selectionP.isSelected(component.id) ||
+        canvasP.selectedId == component.id;
 
     return Positioned(
       left: component.position.dx,
@@ -186,10 +208,13 @@ class _CanvasWidgetState extends State<CanvasWidget> {
     );
   }
 
-  Offset _globalToCanvas(Offset global, BuildContext context, dynamic canvas, double scale) {
+  Offset _globalToCanvas(
+      Offset global, BuildContext context, dynamic canvas, double scale) {
     final screenSize = MediaQuery.of(context).size;
-    final canvasLeft = (screenSize.width - 160 - 220 - (canvas.width as double) * scale) / 2;
-    final canvasTop = (screenSize.height - 48 - 44 - (canvas.height as double) * scale) / 2;
+    final canvasLeft =
+        (screenSize.width - 160 - 220 - (canvas.width as double) * scale) / 2;
+    final canvasTop =
+        (screenSize.height - 48 - 44 - (canvas.height as double) * scale) / 2;
     return Offset(
       (global.dx - canvasLeft) / scale,
       (global.dy - canvasTop) / scale,
@@ -203,7 +228,9 @@ class _GridPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = const Color(0xFFEEEEEE)..strokeWidth = 0.5;
+    final paint = Paint()
+      ..color = const Color(0xFFEEEEEE)
+      ..strokeWidth = 0.5;
     for (double x = 0; x <= size.width; x += gridSize) {
       canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
     }
@@ -213,7 +240,8 @@ class _GridPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_GridPainter oldDelegate) => oldDelegate.gridSize != gridSize;
+  bool shouldRepaint(_GridPainter oldDelegate) =>
+      oldDelegate.gridSize != gridSize;
 }
 
 class _BoxSelectPainter extends CustomPainter {
@@ -223,7 +251,12 @@ class _BoxSelectPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.drawRect(rect, Paint()..color = const Color(0x332196F3));
-    canvas.drawRect(rect, Paint()..color = const Color(0xFF2196F3)..style = PaintingStyle.stroke..strokeWidth = 1);
+    canvas.drawRect(
+        rect,
+        Paint()
+          ..color = const Color(0xFF2196F3)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1);
   }
 
   @override

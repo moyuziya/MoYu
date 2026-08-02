@@ -4,7 +4,8 @@ import 'package:path_provider/path_provider.dart';
 import '../models/prototype_model.dart';
 
 // Web 平台使用 localStorage
-import 'storage_service_web.dart' if (dart.library.io) 'storage_service_io.dart';
+import 'storage_service_web.dart'
+    if (dart.library.io) 'storage_service_io.dart';
 
 class StorageService {
   static const String _fileName = 'current.json';
@@ -13,7 +14,8 @@ class StorageService {
   /// 保存原型到本地
   static Future<void> save(PrototypeModel prototype) async {
     prototype.updatedAt = DateTime.now();
-    final jsonStr = const JsonEncoder.withIndent('  ').convert(prototype.toJson());
+    final jsonStr =
+        const JsonEncoder.withIndent('  ').convert(prototype.toJson());
     await StoragePlatform.writeFile(_dirName, _fileName, jsonStr);
   }
 

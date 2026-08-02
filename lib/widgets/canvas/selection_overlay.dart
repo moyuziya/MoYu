@@ -33,7 +33,8 @@ class ResizeOverlay extends StatelessWidget {
             child: IgnorePointer(
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  border: Border.all(color: const Color(0xFF2196F3), width: 1.5),
+                  border:
+                      Border.all(color: const Color(0xFF2196F3), width: 1.5),
                 ),
               ),
             ),
@@ -46,14 +47,46 @@ class ResizeOverlay extends StatelessWidget {
 
   List<Widget> _buildHandles(BuildContext context) {
     return [
-      _Handle(handle: ResizeHandle.topLeft,     left: -4, top: -4,              componentId: componentId),
-      _Handle(handle: ResizeHandle.topCenter,   left: width / 2 - 4, top: -4,   componentId: componentId),
-      _Handle(handle: ResizeHandle.topRight,    left: width - 4, top: -4,        componentId: componentId),
-      _Handle(handle: ResizeHandle.middleLeft,  left: -4, top: height / 2 - 4,  componentId: componentId),
-      _Handle(handle: ResizeHandle.middleRight, left: width - 4, top: height / 2 - 4, componentId: componentId),
-      _Handle(handle: ResizeHandle.bottomLeft,  left: -4, top: height - 4,       componentId: componentId),
-      _Handle(handle: ResizeHandle.bottomCenter,left: width / 2 - 4, top: height - 4, componentId: componentId),
-      _Handle(handle: ResizeHandle.bottomRight, left: width - 4, top: height - 4, componentId: componentId),
+      _Handle(
+          handle: ResizeHandle.topLeft,
+          left: -4,
+          top: -4,
+          componentId: componentId),
+      _Handle(
+          handle: ResizeHandle.topCenter,
+          left: width / 2 - 4,
+          top: -4,
+          componentId: componentId),
+      _Handle(
+          handle: ResizeHandle.topRight,
+          left: width - 4,
+          top: -4,
+          componentId: componentId),
+      _Handle(
+          handle: ResizeHandle.middleLeft,
+          left: -4,
+          top: height / 2 - 4,
+          componentId: componentId),
+      _Handle(
+          handle: ResizeHandle.middleRight,
+          left: width - 4,
+          top: height / 2 - 4,
+          componentId: componentId),
+      _Handle(
+          handle: ResizeHandle.bottomLeft,
+          left: -4,
+          top: height - 4,
+          componentId: componentId),
+      _Handle(
+          handle: ResizeHandle.bottomCenter,
+          left: width / 2 - 4,
+          top: height - 4,
+          componentId: componentId),
+      _Handle(
+          handle: ResizeHandle.bottomRight,
+          left: width - 4,
+          top: height - 4,
+          componentId: componentId),
     ];
   }
 }
@@ -110,8 +143,10 @@ class _HandleState extends State<_Handle> {
             final delta = d.globalPosition - _lastPos!;
             _lastPos = d.globalPosition;
             context.read<CanvasProvider>().resizeWithHandle(
-              widget.componentId, widget.handle, delta,
-            );
+                  widget.componentId,
+                  widget.handle,
+                  delta,
+                );
           },
           onPanEnd: (_) => _lastPos = null,
           child: Container(

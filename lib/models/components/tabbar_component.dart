@@ -38,7 +38,8 @@ class TabbarComponent extends ComponentModel {
   factory TabbarComponent.fromJson(Map<String, dynamic> json) {
     final c = TabbarComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -53,7 +54,9 @@ class TabbarComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        tabs: List.from(tabs), activeIndex: activeIndex,
-        activeColor: activeColor, backgroundColor: backgroundColor,
+        tabs: List.from(tabs),
+        activeIndex: activeIndex,
+        activeColor: activeColor,
+        backgroundColor: backgroundColor,
       );
 }

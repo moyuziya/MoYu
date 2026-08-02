@@ -41,7 +41,8 @@ class CardComponent extends ComponentModel {
   factory CardComponent.fromJson(Map<String, dynamic> json) {
     final c = CardComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -56,7 +57,10 @@ class CardComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        title: title, subtitle: subtitle, backgroundColor: backgroundColor,
-        borderRadius: borderRadius, elevation: elevation,
+        title: title,
+        subtitle: subtitle,
+        backgroundColor: backgroundColor,
+        borderRadius: borderRadius,
+        elevation: elevation,
       );
 }

@@ -28,7 +28,8 @@ class PagePanel extends StatelessWidget {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 Icon(Icons.add, color: Colors.white54, size: 16),
                 SizedBox(width: 4),
-                Text('新页面', style: TextStyle(color: Colors.white54, fontSize: 12)),
+                Text('新页面',
+                    style: TextStyle(color: Colors.white54, fontSize: 12)),
               ]),
             ),
           ),
@@ -45,7 +46,8 @@ class PagePanel extends StatelessWidget {
                   page: page,
                   isActive: isActive,
                   canDelete: proto.pages.length > 1,
-                  onTap: () => proto.switchPage(page.id, canvasProvider: canvas),
+                  onTap: () =>
+                      proto.switchPage(page.id, canvasProvider: canvas),
                   onDelete: () => proto.removePage(page.id),
                   onRename: (name) => proto.renamePage(page.id, name),
                 );
@@ -109,7 +111,8 @@ class _PageTabState extends State<_PageTab> {
         decoration: BoxDecoration(
           color: widget.isActive ? const Color(0xFF2C2C2C) : Colors.transparent,
           border: widget.isActive
-              ? const Border(top: BorderSide(color: Color(0xFF2196F3), width: 2))
+              ? const Border(
+                  top: BorderSide(color: Color(0xFF2196F3), width: 2))
               : null,
         ),
         child: Row(
@@ -122,9 +125,12 @@ class _PageTabState extends State<_PageTab> {
                   controller: _ctrl,
                   autofocus: true,
                   style: const TextStyle(color: Colors.white, fontSize: 12),
-                  decoration: const InputDecoration(border: InputBorder.none, isDense: true),
+                  decoration: const InputDecoration(
+                      border: InputBorder.none, isDense: true),
                   onSubmitted: (v) {
-                    widget.onRename(v.trim().isEmpty ? widget.page.name as String : v.trim());
+                    widget.onRename(v.trim().isEmpty
+                        ? widget.page.name as String
+                        : v.trim());
                     setState(() => _editing = false);
                   },
                   onTapOutside: (_) => setState(() => _editing = false),

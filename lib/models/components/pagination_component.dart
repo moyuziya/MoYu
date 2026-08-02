@@ -33,7 +33,8 @@ class PaginationComponent extends ComponentModel {
   factory PaginationComponent.fromJson(Map<String, dynamic> json) {
     final c = PaginationComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -48,6 +49,8 @@ class PaginationComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        total: total, current: current, color: color,
+        total: total,
+        current: current,
+        color: color,
       );
 }

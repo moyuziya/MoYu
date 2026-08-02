@@ -37,7 +37,8 @@ class AlertComponent extends ComponentModel {
   factory AlertComponent.fromJson(Map<String, dynamic> json) {
     final c = AlertComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -52,7 +53,9 @@ class AlertComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        message: message, alertType: alertType,
-        backgroundColor: backgroundColor, textColor: textColor,
+        message: message,
+        alertType: alertType,
+        backgroundColor: backgroundColor,
+        textColor: textColor,
       );
 }

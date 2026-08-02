@@ -33,7 +33,8 @@ class CheckboxComponent extends ComponentModel {
   factory CheckboxComponent.fromJson(Map<String, dynamic> json) {
     final c = CheckboxComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -48,6 +49,8 @@ class CheckboxComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        label: label, checked: checked, color: color,
+        label: label,
+        checked: checked,
+        color: color,
       );
 }

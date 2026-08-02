@@ -37,7 +37,8 @@ class HeadingComponent extends ComponentModel {
   factory HeadingComponent.fromJson(Map<String, dynamic> json) {
     final c = HeadingComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -52,6 +53,9 @@ class HeadingComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        text: text, level: level, color: color, fontWeight: fontWeight,
+        text: text,
+        level: level,
+        color: color,
+        fontWeight: fontWeight,
       );
 }

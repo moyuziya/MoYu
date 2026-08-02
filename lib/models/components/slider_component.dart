@@ -37,7 +37,8 @@ class SliderComponent extends ComponentModel {
   factory SliderComponent.fromJson(Map<String, dynamic> json) {
     final c = SliderComponent(
       id: json['id'] as String,
-      position: ComponentModel.offsetFromJson(json['position'] as Map<String, dynamic>),
+      position: ComponentModel.offsetFromJson(
+          json['position'] as Map<String, dynamic>),
       size: ComponentModel.sizeFromJson(json['size'] as Map<String, dynamic>),
       zIndex: json['zIndex'] as int? ?? 0,
     );
@@ -52,6 +53,9 @@ class SliderComponent extends ComponentModel {
         position: position ?? this.position,
         size: size ?? this.size,
         zIndex: zIndex ?? this.zIndex,
-        value: value, min: min, max: max, activeColor: activeColor,
+        value: value,
+        min: min,
+        max: max,
+        activeColor: activeColor,
       );
 }

@@ -9,8 +9,8 @@ abstract class ComponentModel {
   Size size;
   int zIndex;
   List<InteractionModel> interactions;
-  String? semanticLabel;   // AI语义标签，如"登录按钮"、"用户名输入框"
-  String? componentGroup;  // 组件分组，如"header"、"form"
+  String? semanticLabel; // AI语义标签，如"登录按钮"、"用户名输入框"
+  String? componentGroup; // 组件分组，如"header"、"form"
 
   ComponentModel({
     required this.id,
@@ -45,10 +45,11 @@ abstract class ComponentModel {
   static Offset offsetFromJson(Map<String, dynamic> json) =>
       Offset((json['x'] as num).toDouble(), (json['y'] as num).toDouble());
 
-  static Size sizeFromJson(Map<String, dynamic> json) =>
-      Size((json['width'] as num).toDouble(), (json['height'] as num).toDouble());
+  static Size sizeFromJson(Map<String, dynamic> json) => Size(
+      (json['width'] as num).toDouble(), (json['height'] as num).toDouble());
 
-  static List<InteractionModel> interactionsFromJson(Map<String, dynamic> json) =>
+  static List<InteractionModel> interactionsFromJson(
+          Map<String, dynamic> json) =>
       (json['interactions'] as List<dynamic>?)
           ?.map((e) => InteractionModel.fromJson(e as Map<String, dynamic>))
           .toList() ??

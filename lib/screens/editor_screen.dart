@@ -38,9 +38,12 @@ class _EditorScreenState extends State<EditorScreen> {
 
     return CallbackShortcuts(
       bindings: {
-        const SingleActivator(LogicalKeyboardKey.keyZ, control: true): () => canvas.undo(),
-        const SingleActivator(LogicalKeyboardKey.keyZ, control: true, shift: true): () => canvas.redo(),
-        const SingleActivator(LogicalKeyboardKey.keyS, control: true): () => proto.save(),
+        const SingleActivator(LogicalKeyboardKey.keyZ, control: true): () =>
+            canvas.undo(),
+        const SingleActivator(LogicalKeyboardKey.keyZ,
+            control: true, shift: true): () => canvas.redo(),
+        const SingleActivator(LogicalKeyboardKey.keyS, control: true): () =>
+            proto.save(),
         const SingleActivator(LogicalKeyboardKey.keyA, control: true): () =>
             selection.selectAll(canvas.components.map((c) => c.id).toList()),
         const SingleActivator(LogicalKeyboardKey.delete): () {
@@ -49,7 +52,8 @@ class _EditorScreenState extends State<EditorScreen> {
           }
           selection.clearSelection();
         },
-        const SingleActivator(LogicalKeyboardKey.escape): () => selection.clearSelection(),
+        const SingleActivator(LogicalKeyboardKey.escape): () =>
+            selection.clearSelection(),
       },
       child: Focus(
         autofocus: true,
@@ -99,23 +103,30 @@ class _PagePanel extends StatelessWidget {
                 final page = proto.pages[i];
                 final isCurrent = page.id == proto.currentPageId;
                 return GestureDetector(
-                  onTap: () => proto.switchPage(page.id, canvasProvider: canvas),
-                  onDoubleTap: () => _renamePage(context, proto, page.id, page.name),
+                  onTap: () =>
+                      proto.switchPage(page.id, canvasProvider: canvas),
+                  onDoubleTap: () =>
+                      _renamePage(context, proto, page.id, page.name),
                   child: Container(
                     margin: const EdgeInsets.only(right: 4),
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     decoration: BoxDecoration(
                       color: isCurrent ? Colors.white : Colors.transparent,
                       borderRadius: BorderRadius.circular(4),
-                      border: isCurrent ? Border.all(color: const Color(0xFFCCCCCC)) : null,
+                      border: isCurrent
+                          ? Border.all(color: const Color(0xFFCCCCCC))
+                          : null,
                     ),
                     alignment: Alignment.center,
                     child: Text(
                       page.name,
                       style: TextStyle(
                         fontSize: 12,
-                        color: isCurrent ? const Color(0xFF333333) : const Color(0xFF888888),
-                        fontWeight: isCurrent ? FontWeight.w500 : FontWeight.normal,
+                        color: isCurrent
+                            ? const Color(0xFF333333)
+                            : const Color(0xFF888888),
+                        fontWeight:
+                            isCurrent ? FontWeight.w500 : FontWeight.normal,
                       ),
                     ),
                   ),
@@ -136,18 +147,25 @@ class _PagePanel extends StatelessWidget {
     );
   }
 
-  void _renamePage(BuildContext context, PrototypeProvider proto, String id, String current) {
+  void _renamePage(BuildContext context, PrototypeProvider proto, String id,
+      String current) {
     final ctrl = TextEditingController(text: current);
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
         title: const Text('重命名页面'),
-        content: TextField(controller: ctrl, autofocus: true, decoration: const InputDecoration(isDense: true)),
+        content: TextField(
+            controller: ctrl,
+            autofocus: true,
+            decoration: const InputDecoration(isDense: true)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('取消')),
+          TextButton(
+              onPressed: () => Navigator.pop(context), child: const Text('取消')),
           TextButton(
             onPressed: () {
-              if (ctrl.text.trim().isNotEmpty) proto.renamePage(id, ctrl.text.trim());
+              if (ctrl.text.trim().isNotEmpty) {
+                proto.renamePage(id, ctrl.text.trim());
+              }
               Navigator.pop(context);
             },
             child: const Text('确认'),

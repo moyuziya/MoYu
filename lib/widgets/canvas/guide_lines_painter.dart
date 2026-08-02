@@ -23,15 +23,18 @@ class GuideLinesPainter extends CustomPainter {
 
     for (final line in lines) {
       if (line.isVertical) {
-        canvas.drawLine(Offset(line.position, 0), Offset(line.position, size.height), paint);
+        canvas.drawLine(Offset(line.position, 0),
+            Offset(line.position, size.height), paint);
       } else {
-        canvas.drawLine(Offset(0, line.position), Offset(size.width, line.position), paint);
+        canvas.drawLine(
+            Offset(0, line.position), Offset(size.width, line.position), paint);
       }
     }
   }
 
   @override
-  bool shouldRepaint(GuideLinesPainter oldDelegate) => oldDelegate.lines != lines;
+  bool shouldRepaint(GuideLinesPainter oldDelegate) =>
+      oldDelegate.lines != lines;
 }
 
 /// 计算拖拽时的对齐辅助线和吸附偏移
@@ -71,9 +74,15 @@ class AlignmentHelper {
 
       // 水平吸附（X轴）
       for (final pair in [
-        (myLeft, oLeft), (myLeft, oRight), (myLeft, oCenterX),
-        (myRight, oLeft), (myRight, oRight), (myRight, oCenterX),
-        (myCenterX, oLeft), (myCenterX, oRight), (myCenterX, oCenterX),
+        (myLeft, oLeft),
+        (myLeft, oRight),
+        (myLeft, oCenterX),
+        (myRight, oLeft),
+        (myRight, oRight),
+        (myRight, oCenterX),
+        (myCenterX, oLeft),
+        (myCenterX, oRight),
+        (myCenterX, oCenterX),
       ]) {
         if ((pair.$1 - pair.$2).abs() < _snapThreshold) {
           final snapVal = pair.$2 - (pair.$1 - dx);
@@ -87,9 +96,15 @@ class AlignmentHelper {
 
       // 垂直吸附（Y轴）
       for (final pair in [
-        (myTop, oTop), (myTop, oBottom), (myTop, oCenterY),
-        (myBottom, oTop), (myBottom, oBottom), (myBottom, oCenterY),
-        (myCenterY, oTop), (myCenterY, oBottom), (myCenterY, oCenterY),
+        (myTop, oTop),
+        (myTop, oBottom),
+        (myTop, oCenterY),
+        (myBottom, oTop),
+        (myBottom, oBottom),
+        (myBottom, oCenterY),
+        (myCenterY, oTop),
+        (myCenterY, oBottom),
+        (myCenterY, oCenterY),
       ]) {
         if ((pair.$1 - pair.$2).abs() < _snapThreshold) {
           final snapVal = pair.$2 - (pair.$1 - dy);

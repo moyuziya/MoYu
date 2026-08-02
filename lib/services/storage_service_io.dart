@@ -2,7 +2,8 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 
 class StoragePlatform {
-  static Future<void> writeFile(String dir, String fileName, String content) async {
+  static Future<void> writeFile(
+      String dir, String fileName, String content) async {
     final docsDir = await getApplicationDocumentsDirectory();
     final targetDir = Directory('${docsDir.path}/$dir');
     if (!targetDir.existsSync()) {
