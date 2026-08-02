@@ -3,6 +3,7 @@
 [![CI](https://github.com/moyuziya/MoYu/actions/workflows/ci.yml/badge.svg)](https://github.com/moyuziya/MoYu/actions/workflows/ci.yml)
 ![Flutter 3.27.1](https://img.shields.io/badge/Flutter-3.27.1-02569B?logo=flutter)
 ![Project status: alpha](https://img.shields.io/badge/status-alpha-orange)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 MoYu is an offline-first visual prototype editor built for collaboration between people and AI coding agents. The editor and an agent work on the same portable JSON document: the agent can generate or revise a product flow, while a person can refine it visually and pass the result back without losing structure.
 
@@ -105,3 +106,7 @@ CI runs the same checks on pull requests and pushes to `main`. Please read [CONT
 - Package signed desktop builds after the editor reaches beta quality
 
 The roadmap is intentionally small. Adoption signals and contributor feedback will determine which items move forward.
+
+## License
+
+MoYu is available under the [MIT License](LICENSE).
